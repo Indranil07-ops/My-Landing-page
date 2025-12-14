@@ -1,0 +1,219 @@
+/* --- Global Styles and Typography --- */
+:root {
+    --primary-dark: #1f2833; /* Dark background for header */
+    --secondary-dark: #c5c5c5; /* Light gray text for header */
+    --accent-color: #007bff; /* Bright blue for links/accents */
+    --light-bg: #f5f5f5; /* Light gray background for main content */
+    --text-color: #333; /* Dark text for readability */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+}
+
+.main-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- 1. HERO SECTION (Header) --- */
+.hero-section {
+    background-color: var(--primary-dark);
+    color: var(--secondary-dark);
+    padding: 60px 5%;
+    display: flex; /* Use Flexbox for side-by-side content and image */
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 2; /* Content takes more space */
+    max-width: 700px;
+}
+
+.name {
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: white;
+}
+
+.role {
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 5px;
+    color: var(--accent-color);
+}
+
+.summary-text {
+    margin: 20px 0;
+    font-size: 1.1em;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+}
+
+/* Hero Image Styling */
+.hero-image-container {
+    flex: 1; /* Image takes less space */
+    display: flex;
+    justify-content: center;
+}
+
+.profile-pic {
+    width: 200px; /* Set a standard size */
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%; /* Make it circular */
+    border: 5px solid var(--accent-color); /* Highlight border */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* --- 2. MAIN SECTIONS --- */
+.section-block {
+    padding: 40px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.section-block:last-child {
+    border-bottom: none;
+}
+
+.section-block h2 {
+    font-size: 2em;
+    color: var(--primary-dark);
+    border-left: 5px solid var(--accent-color);
+    padding-left: 10px;
+    margin-bottom: 30px;
+}
+
+/* About Section - CSS Grid */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default single column */
+    gap: 20px;
+}
+
+.education-card, .languages-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Skills/Certifications Section - CSS Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default single column */
+    gap: 30px;
+}
+
+.skills-list, .certifications-list {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.skills-list h3, .certifications-list h3 {
+    color: var(--accent-color);
+    margin-top: 0;
+}
+
+.skills-list ul, .certifications-list ul {
+    list-style: square;
+    padding-left: 20px;
+}
+
+/* Projects Section - Flexbox */
+.project-card-container {
+    display: flex;
+    flex-direction: column; /* Stack vertically on mobile */
+    gap: 20px;
+}
+
+.project-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    transition: transform 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.project-card h3 {
+    color: var(--primary-dark);
+    margin-top: 0;
+}
+
+/* --- 3. FOOTER --- */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+.footer a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* --- RESPONSIVE DESIGN (Media Queries) --- */
+@media (min-width: 768px) {
+    /* Hero section switch to vertical layout on small screens */
+    .hero-section {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    /* About/Skills Grid switch to two columns */
+    .about-grid, .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Projects switch to two columns */
+    .project-card-container {
+        flex-direction: row; 
+    }
+    
+    .project-card {
+        flex: 1; /* Make project cards share equal width */
+    }
+}
+
+@media (max-width: 767px) {
+    /* Reverse order on mobile for better visual hierarchy (name above picture) */
+    .hero-section {
+        flex-direction: column-reverse; 
+        text-align: center;
+    }
+
+    .profile-pic {
+        margin-bottom: 30px;
+    }
+}
